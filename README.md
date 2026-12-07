@@ -4,7 +4,7 @@ Official plugin prototype for **Kooboo** — combining Kooboo's Remote MCP serve
 
 ## What's Inside
 
-- **Remote MCP (`mcp_config.json`)**: Connects to `https://mcp.kooboo.com` (OAuth-protected Streamable HTTP MCP).
+- **Remote MCP (`mcp_config.json`)**: Currently configured for local development/testing at `http://localhost/mcp` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; switch back to `https://mcp.kooboo.com` before public marketplace publishing).
 - **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode ownership boundaries, the `function_discover` → `use_function` → `run_function` invocation protocol, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
   - `kooboo-site-dev`: Site orientation, SSR (`<script env="server">`) vs Local SPA selection, synchronous KScript rules, safe `update_text_object` patching, and `verify_site_changes` closure.
