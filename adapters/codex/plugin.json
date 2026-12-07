@@ -1,0 +1,19 @@
+{
+  "name": "kooboo",
+  "displayName": "Kooboo",
+  "version": "0.1.0",
+  "shortDescription": "Build Kooboo websites, manage CMS content & multilingual labels, and pair with kb CLI.",
+  "publisher": "Kooboo",
+  "logo": "assets/logo.svg",
+  "mcp": {
+    "kooboo": {
+      "url": "https://mcp.kooboo.com",
+      "transport": "streamable-http"
+    }
+  },
+  "skills": [
+    "skills/kooboo-site-dev",
+    "skills/kooboo-cms-i18n",
+    "skills/kooboo-cli-hybrid"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kooboo": {
+      "transport": "streamable-http",
+      "url": "https://mcp.kooboo.com"
+    }
+  }
+}

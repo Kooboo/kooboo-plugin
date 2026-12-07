@@ -1,0 +1,17 @@
+{
+  "name": "kooboo",
+  "version": "0.1.0",
+  "description": "Build websites, manage CMS content and multilingual labels, and coordinate kb CLI + Remote MCP workflows on Kooboo.",
+  "author": {
+    "name": "Kooboo",
+    "url": "https://www.kooboo.com"
+  },
+  "homepage": "https://www.kooboo.com",
+  "repository": "https://github.com/Kooboo/kooboo-plugin",
+  "mcpServers": {
+    "kooboo": {
+      "type": "http",
+      "url": "https://mcp.kooboo.com"
+    }
+  }
+}
