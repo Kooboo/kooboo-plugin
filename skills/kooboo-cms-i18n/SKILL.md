@@ -7,6 +7,8 @@ description: Manage Kooboo CMS content types and entries, audit and update multi
 
 Use this skill whenever reading or writing Kooboo **Content**, **Labels**, or **Commerce** records over Remote MCP. These objects live remotely on the Kooboo site and cannot be synced through `kb` CLI code files.
 
+> **Prerequisite (Account-Level MCP)**: Ensure the target site is active via `select_site` (or pass `siteId` explicitly to `function_discover`, `use_function`, and `run_function`) before invoking CMS, Label, Commerce, or Analytics functions.
+
 ## 1. CMS Content Workflow
 
 1. **Inspect schema first**: Run `get_content_schema` (or `get_site_content_schema`) before creating or updating entries so field names, types, required flags, and folder names are exact.
@@ -40,9 +42,10 @@ Use this skill whenever reading or writing Kooboo **Content**, **Labels**, or **
 - **Audit baseline**: Call `get_label` with `"keys": []` and the target `culture` to snapshot all keys and values before bulk updates.
 - **Batch discipline**: Process one `culture` per `set_label` call and verify existing source values before overwriting.
 
-## 3. Commerce Boundaries
+## 3. Commerce & Analytics Boundaries
 
 - Prefer read-only inspection tools first: `list_product`, `get_product_detail`, `list_product_category`, `list_order`, `get_order`.
+- For read-only site traffic, top pages, and 404 reports, discover analytics functions via `function_discover({ "tags": ["Analytics"] })`.
 - **No `culture` channel on Commerce MCP tools**: `list_product_category`, `create_product`, `update_product`, and `update_product_category` operate on source-language titles only and ignore or reject `culture`. For multilingual product/category titles, render via Label keys in the template layer rather than attempting multilingual writes through Commerce tools.
 
 ## 4. Two-Part Translation Verification
