@@ -5,7 +5,7 @@ Official plugin for **Kooboo** — combining Kooboo's Remote MCP server (`https:
 ## What's Inside
 
 - **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) are currently configured for local development/testing at `http://localhost/mcp` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; switch both back to `https://mcp.kooboo.com` before public marketplace publishing).
-- **Manifests (`plugin.json` & `.claude-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, while `.claude-plugin/plugin.json` provides standard Open-Plugin metadata for `npx plugins add`.
+- **Manifests (`plugin.json`, `.claude-plugin/plugin.json` & `.cursor-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, `.claude-plugin/plugin.json` provides Open-Plugin metadata for `npx plugins add`, and `.cursor-plugin/plugin.json` enables native Cursor local/marketplace plugin discovery.
 - **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, the `load_skill("kooboo-coding")` boundary, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
   - `kooboo-site-dev`: Remote MCP site orientation, both Kooboo SSR binding modes (`k-*` directives & `<div env="server">` Vue-SSR) + Vue 3 CDN, synchronous KScript rules, safe `update_text_object` patching, domain bindings, history rollback, and `verify_site_changes` closure.
@@ -48,8 +48,16 @@ npx plugins discover Kooboo/kooboo-plugin
 # Auto-detect installed agents (Cursor, Claude Code, Codex, VS Code, Kimi, etc.)
 npx plugins add Kooboo/kooboo-plugin
 
-# Or target a specific client
+# Or target a specific client (e.g. Cursor, Grok Build)
 npx plugins add Kooboo/kooboo-plugin --target cursor
+npx plugins add Kooboo/kooboo-plugin --target grok
+```
+
+For native local testing in Cursor (`~/.cursor/plugins/local/`), symlink the repository and reload the Cursor window:
+
+```bash
+mkdir -p ~/.cursor/plugins/local
+ln -sfn "$(pwd)" ~/.cursor/plugins/local/kooboo
 ```
 
 ### 3. Cursor / Claude Code / Codex / Trae / DSH (`kb setup`)
