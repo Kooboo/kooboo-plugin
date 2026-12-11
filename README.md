@@ -4,7 +4,8 @@ Official plugin for **Kooboo** — combining Kooboo's Remote MCP server (`https:
 
 ## What's Inside
 
-- **Remote MCP (`mcp_config.json`)**: Currently configured for local development/testing at `http://localhost/mcp` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; switch back to `https://mcp.kooboo.com` before public marketplace publishing).
+- **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) are currently configured for local development/testing at `http://localhost/mcp` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; switch both back to `https://mcp.kooboo.com` before public marketplace publishing).
+- **Manifests (`plugin.json` & `.claude-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, while `.claude-plugin/plugin.json` provides standard Open-Plugin metadata for `npx plugins add`.
 - **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, the `load_skill("kooboo-coding")` boundary, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
   - `kooboo-site-dev`: Remote MCP site orientation, both Kooboo SSR binding modes (`k-*` directives & `<div env="server">` Vue-SSR) + Vue 3 CDN, synchronous KScript rules, safe `update_text_object` patching, domain bindings, history rollback, and `verify_site_changes` closure.
@@ -16,11 +17,13 @@ Official plugin for **Kooboo** — combining Kooboo's Remote MCP server (`https:
 
 ### 1. Google Antigravity (`agy`)
 
-Validate locally with strict checks:
+Validate locally:
 
 ```bash
-agy plugin validate --strict .
+agy plugin validate .
 ```
+
+> Note: Antigravity loads `mcp_config.json` and emits one benign warning for the cross-agent `.mcp.json` file (which is why `--strict` fails only on that ignored-file notice).
 
 Install locally for testing via symlink:
 
@@ -34,7 +37,22 @@ Or install from a public GitHub repository once published:
 agy plugin install https://github.com/Kooboo/kooboo-plugin
 ```
 
-### 2. Cursor / Claude Code / Codex / Trae / DSH
+### 2. Universal Open-Plugin (`npx plugins add`)
+
+Install across Cursor, Claude Code, Codex, Kimi Code, VS Code, GitHub Copilot CLI, or Grok Build:
+
+```bash
+# Inspect plugin metadata without installing
+npx plugins discover Kooboo/kooboo-plugin
+
+# Auto-detect installed agents (Cursor, Claude Code, Codex, VS Code, Kimi, etc.)
+npx plugins add Kooboo/kooboo-plugin
+
+# Or target a specific client
+npx plugins add Kooboo/kooboo-plugin --target cursor
+```
+
+### 3. Cursor / Claude Code / Codex / Trae / DSH (`kb setup`)
 
 Generate MCP config, rules, and workspace skills automatically via `@kooboo/cli`:
 
@@ -51,4 +69,4 @@ Manual setup templates are also available under `adapters/` (`adapters/cursor/`,
 ## Release Checklist
 
 - Finalize `refresh_token` / PAT issuance flows on the Kooboo backend.
-- Switch root `mcp_config.json` from `http://localhost/mcp` back to `https://mcp.kooboo.com` before public marketplace publishing.
+- Switch root `mcp_config.json` and `.mcp.json` from `http://localhost/mcp` back to `https://mcp.kooboo.com` before public marketplace publishing.

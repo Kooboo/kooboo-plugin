@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kooboo": {
+      "type": "http",
+      "url": "http://localhost/mcp"
+    }
+  }
+}
