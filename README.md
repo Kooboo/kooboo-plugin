@@ -1,16 +1,16 @@
 # Kooboo Agent Plugin
 
-Official plugin prototype for **Kooboo** — combining Kooboo's Remote MCP server (`https://mcp.kooboo.com`) with curated agent skills and dual-mode (`kb` CLI + MCP) guardrails.
+Official plugin for **Kooboo** — combining Kooboo's Remote MCP server (`https://mcp.kooboo.com`) with curated agent skills and dual-mode (`kb` CLI + MCP) guardrails.
 
 ## What's Inside
 
 - **Remote MCP (`mcp_config.json`)**: Currently configured for local development/testing at `http://localhost/mcp` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; switch back to `https://mcp.kooboo.com` before public marketplace publishing).
-- **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode ownership boundaries, the `function_discover` → `use_function` → `run_function` invocation protocol, synchronous KScript rules, and post-edit verification.
+- **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, the `load_skill("kooboo-coding")` boundary, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
-  - `kooboo-site-dev`: Site orientation, SSR (`<script env="server">`) vs Local SPA selection, synchronous KScript rules, safe `update_text_object` patching, and `verify_site_changes` closure.
-  - `kooboo-cms-i18n`: ContentType schema-first CMS workflows, top-level `culture` rules for `set_label`, and Commerce boundaries.
-  - `kooboo-cli-hybrid`: Local `src/` + `kb push` coordination with Remote MCP for coding IDEs.
-- **Platform Adapter Templates (`adapters/`)**: Ready-to-use manifest templates for OpenAI Codex, Anthropic Claude, DeepSeek Harness (DSH), ByteDance Trae, and the Official MCP Registry (`server.json`).
+  - `kooboo-site-dev`: Remote MCP site orientation, both Kooboo SSR binding modes (`k-*` directives & `<div env="server">` Vue-SSR) + Vue 3 CDN, synchronous KScript rules, safe `update_text_object` patching, domain bindings, history rollback, and `verify_site_changes` closure.
+  - `kooboo-cms-i18n`: ContentType schema-first CMS workflows, FormValues inspection, top-level `culture` rules for `set_label`, multilingual `culture` resolution & `hreflang` routing, and Commerce boundaries.
+  - `kooboo-cli-hybrid`: Unified hybrid workflow combining local `src/` + root `images/`/`content-file/`/`mcp-tools/`, source-verified CLI/compiler/SPA/SSR/KScript `references/`, `.kooboo-ai/` `templates/`, `kb preflight --json`, `kb push`, `kb deploy`, and Remote MCP.
+- **Platform Adapter Templates (`adapters/`)**: Ready-to-use manifest templates for **Cursor**, OpenAI Codex, Anthropic Claude, DeepSeek Harness (DSH), ByteDance Trae, and the Official MCP Registry (`server.json`). Or configure both MCP and bundled skills automatically via `kb setup <client>`.
 
 ## Local Testing & Usage
 
@@ -34,20 +34,21 @@ Or install from a public GitHub repository once published:
 agy plugin install https://github.com/Kooboo/kooboo-plugin
 ```
 
-### 2. Trae
+### 2. Cursor / Claude Code / Codex / Trae / DSH
 
-Copy `adapters/trae/mcp.json` to `.trae/mcp.json` in your workspace (or add `https://mcp.kooboo.com` manually under **Settings → MCP**), and link the `skills/` folders if using custom skills.
+Generate MCP config, rules, and workspace skills automatically via `@kooboo/cli`:
 
-### 3. DeepSeek Harness (DSH) / Claude Code / Codex
+```bash
+kb setup cursor --dry-run
+kb setup cursor
+kb setup claude --no-skills   # Optional: skip installing skills
+```
 
-- **DSH**: Use `adapters/dsh/mcp-config.json` with `https://mcp.kooboo.com` and link `skills/`.
-- **Claude / Codex**: Package `skills/`, `assets/logo.png`, and the corresponding manifest from `adapters/claude/plugin.json` (`.claude-plugin/plugin.json`) or `adapters/codex/plugin.json`.
-- **Official MCP Registry**: Publish `adapters/registry/server.json` via `mcp-publisher`.
+Supported clients: `cursor`, `claude`, `trae`, `dsh`, `codex`, `agy`.
 
-## Current Prototype Scope & Backend Prerequisites
+Manual setup templates are also available under `adapters/` (`adapters/cursor/`, `adapters/claude/`, `adapters/codex/`, `adapters/trae/`, `adapters/dsh/`, `adapters/registry/`).
 
-This repository layout is an immediately testable plugin shell against the live `https://mcp.kooboo.com` endpoint. Before submitting to strict public directories (OpenAI Codex, Anthropic Claude, Tencent WorkBuddy), the following backend items tracked in `docs/kooboo-plugin-and-mcp-marketplace-plan.md` and `docs/ai-function-call-privilege-escalation-handoff.md` must be completed:
+## Release Checklist
 
-1. RBAC permission enforcement across AI Function Call & `/_mcp` endpoints.
-2. OAuth 2.1 PKCE (`S256`), RFC 7591 client registration hardening, and `refresh_token` support.
-3. MCP C# SDK upgrade (`2.4.0`), `ToolAnnotations` / `OutputSchema` mapping, Admin UI tool removal, and Global organization-level MCP routing.
+- Finalize `refresh_token` / PAT issuance flows on the Kooboo backend.
+- Switch root `mcp_config.json` from `http://localhost/mcp` back to `https://mcp.kooboo.com` before public marketplace publishing.

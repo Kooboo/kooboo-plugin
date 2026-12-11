@@ -1,0 +1,18 @@
+---
+description: Kooboo dual-mode guardrails for Remote MCP and local kb CLI hybrid development
+alwaysApply: true
+---
+
+# Kooboo Guardrails
+
+- **Dual-Mode Single-Ownership**:
+  - In local CLI projects (`kooboo.json`, `src/`, `.kooboo-ai/`), edit code locally and push via narrow `kb push <path>` or `kb push --git`. Never cross-write `Page`, `View`, `Layout`, `Style`, `Script`, `Api`, `CodeBlock`, `Job`, `Module`, `mcp-tools`, `images`, or `content-file` via both `kb push` and Remote MCP.
+  - Lock both engines to the same site first: read `siteId` from `kooboo.json` (or run `kb status --json`) and call `select_site({ siteId })` before site-scoped MCP tools.
+  - Use Remote MCP (`kooboo`) for `Label`, CMS `Content`, `Commerce`, `FormValues`, domain bindings, publishing, server logs, and diagnostics.
+- **MCP 13-Tool & Discovery Protocol**:
+  - Top-level tools: `list_sites`, `get_site_overview`, `create_site`, `clone_site`, `update_site`, `delete_site`, `set_site_mcp`, `select_site`, `function_discover`, `use_function`, `run_function`, `load_skill`, `read_skill_resource`.
+  - Always follow `function_discover` -> `use_function` -> `run_function` for built-in site functions; never invent schemas or `k.*` APIs.
+  - Do not call `load_skill("kooboo-coding")` to drive external IDE or `kb` CLI tasks; use bundled skills (`kooboo-site-dev`, `kooboo-cms-i18n`, `kooboo-cli-hybrid`) and call `read_skill_resource("kooboo-coding", "references/K-Script/...")` only on-demand for specialized `k.*` signatures.
+- **Synchronous KScript & Preflight Red Lines**:
+  - KScript executes synchronously in V8: never write `async`, `await`, or `Promise` in server KScript.
+  - Before pushing or deploying, run `kb preflight --json` and preview protected (`protected: true`) environments with `--dry-run`; never push/prune/sync/deploy to protected environments without explicit user confirmation and `--allow-protected`.

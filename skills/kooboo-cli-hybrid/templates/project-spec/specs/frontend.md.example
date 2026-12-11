@@ -1,0 +1,69 @@
+# Frontend Spec
+
+## Route
+
+- [ ] SSR
+- [ ] Local SPA
+
+## Local SPA Route (if applicable)
+
+### Framework & Tooling
+
+- Framework:
+- UI library:
+- Build tool:
+
+### Directory Layout
+
+```text
+<!-- Source directory (never pushed by kb) -->
+frontend/
+
+<!-- Generated Kooboo resources -->
+src/page/
+src/js/assets/
+src/css/assets/
+content-file/assets/
+```
+
+### SPA Publishing Contract
+
+- Entry Page: `src/page/app.html`
+- Entry URL: `/`
+- Router mode: `hash` (default) / `history`
+- Intermediate build output: `frontend/dist/`
+- JS chunks: `src/js/assets/**` (each file MUST start with `// @k-url /assets/...`)
+- CSS chunks: `src/css/assets/**` (each file MUST start with `/* @k-url /assets/... */`)
+- Non-JS/CSS static assets (fonts, SVG, media): `content-file/assets/**` -> `/assets/**`
+- HTML references MUST use `/assets/...` and MUST NOT use `/src/js/...` or `/src/css/...`
+- Generated artifacts under `src/js/assets/`, `src/css/assets/`, and `content-file/assets/` are build outputs—do not edit by hand.
+
+### Build Commands
+
+```bash
+pnpm --dir frontend build
+node scripts/build-kooboo.mjs
+```
+
+### Code Standards
+
+<!-- ESLint, Prettier, naming conventions, etc. -->
+
+## SSR Route (if applicable)
+
+### Layout Convention
+
+- Default layout id:
+- Placeholder names:
+
+### Server Data Fetching
+
+<!-- Standalone <script env="server">, CodeBlock imports, or APIs -->
+
+## Styling
+
+<!-- Tailwind / CSS tokens / custom stylesheet rules -->
+
+## Project Red Lines
+
+<!-- Project-specific prohibitions -->
