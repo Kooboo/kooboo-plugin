@@ -3,7 +3,7 @@
   "displayName": "Kooboo",
   "version": "0.1.0",
   "description": "Build websites, manage CMS content and multilingual labels, and work in hybrid kb CLI + Remote MCP workflows on Kooboo.",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Inspect my Kooboo site structure, content schemas, and multilingual configuration",
     "Build or update a Kooboo site page with server-side KScript data and verify changes",

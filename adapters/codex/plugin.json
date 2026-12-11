@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "shortDescription": "Build Kooboo websites, manage CMS content & multilingual labels, and pair with kb CLI.",
   "publisher": "Kooboo",
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo.png",
   "mcp": {
     "kooboo": {
       "url": "https://mcp.kooboo.com",

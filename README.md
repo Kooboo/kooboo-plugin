@@ -41,7 +41,7 @@ Copy `adapters/trae/mcp.json` to `.trae/mcp.json` in your workspace (or add `htt
 ### 3. DeepSeek Harness (DSH) / Claude Code / Codex
 
 - **DSH**: Use `adapters/dsh/mcp-config.json` with `https://mcp.kooboo.com` and link `skills/`.
-- **Claude / Codex**: Package `skills/`, `assets/logo.svg`, and the corresponding manifest from `adapters/claude/plugin.json` (`.claude-plugin/plugin.json`) or `adapters/codex/plugin.json`.
+- **Claude / Codex**: Package `skills/`, `assets/logo.png`, and the corresponding manifest from `adapters/claude/plugin.json` (`.claude-plugin/plugin.json`) or `adapters/codex/plugin.json`.
 - **Official MCP Registry**: Publish `adapters/registry/server.json` via `mcp-publisher`.
 
 ## Current Prototype Scope & Backend Prerequisites
