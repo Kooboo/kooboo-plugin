@@ -1,0 +1,43 @@
+{
+  "name": "kooboo",
+  "version": "0.1.0",
+  "description": "Build websites, manage CMS content and multilingual labels, and work in hybrid kb CLI + Remote MCP workflows on Kooboo.",
+  "author": {
+    "name": "Kooboo",
+    "url": "https://www.kooboo.com"
+  },
+  "homepage": "https://www.kooboo.com",
+  "repository": "https://github.com/Kooboo/kooboo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "kooboo",
+    "cms",
+    "mcp",
+    "kscript",
+    "i18n",
+    "website"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Kooboo",
+    "shortDescription": "Build Kooboo websites, manage CMS content & multilingual labels, and pair with kb CLI.",
+    "longDescription": "Build websites, manage CMS content and multilingual labels, and work in hybrid kb CLI + Remote MCP workflows on Kooboo.",
+    "developerName": "Kooboo",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.kooboo.com",
+    "defaultPrompt": [
+      "Inspect my Kooboo site structure, content schemas, and multilingual configuration",
+      "Build or update a Kooboo site page with server-side KScript data and verify changes",
+      "Audit missing multilingual labels on my Kooboo site and translate them safely"
+    ],
+    "brandColor": "#0092FF",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

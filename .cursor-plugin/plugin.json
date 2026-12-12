@@ -9,6 +9,7 @@
   },
   "homepage": "https://www.kooboo.com",
   "repository": "https://github.com/Kooboo/kooboo-plugin",
+  "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": [
     "kooboo",

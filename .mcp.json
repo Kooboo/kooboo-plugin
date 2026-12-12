@@ -2,7 +2,7 @@
   "mcpServers": {
     "kooboo": {
       "type": "http",
-      "url": "http://localhost/mcp"
+      "url": "https://mcp.kooboo.com"
     }
   }
 }

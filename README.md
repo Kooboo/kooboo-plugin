@@ -4,8 +4,8 @@ Official plugin for **Kooboo** — combining Kooboo's Remote MCP server (`https:
 
 ## What's Inside
 
-- **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) are currently configured for local development/testing at `http://localhost/mcp` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; switch both back to `https://mcp.kooboo.com` before public marketplace publishing).
-- **Manifests (`plugin.json`, `.claude-plugin/plugin.json` & `.cursor-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, `.claude-plugin/plugin.json` provides Open-Plugin metadata for `npx plugins add`, and `.cursor-plugin/plugin.json` enables native Cursor local/marketplace plugin discovery.
+- **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) point to `https://mcp.kooboo.com` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; use the local `devlocal` branch for `http://localhost/mcp` development).
+- **Manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` & `.codex-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, `.claude-plugin/plugin.json` provides Open-Plugin metadata for `npx plugins add`, `.cursor-plugin/plugin.json` enables native Cursor plugin discovery, and `.codex-plugin/plugin.json` enables native OpenAI Codex plugin discovery.
 - **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, the `load_skill("kooboo-coding")` boundary, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
   - `kooboo-site-dev`: Remote MCP site orientation, both Kooboo SSR binding modes (`k-*` directives & `<div env="server">` Vue-SSR) + Vue 3 CDN, synchronous KScript rules, safe `update_text_object` patching, domain bindings, history rollback, and `verify_site_changes` closure.
@@ -74,7 +74,6 @@ Supported clients: `cursor`, `claude`, `trae`, `dsh`, `codex`, `agy`.
 
 Manual setup templates are also available under `adapters/` (`adapters/cursor/`, `adapters/claude/`, `adapters/codex/`, `adapters/trae/`, `adapters/dsh/`, `adapters/registry/`).
 
-## Release Checklist
+## License
 
-- Finalize `refresh_token` / PAT issuance flows on the Kooboo backend.
-- Switch root `mcp_config.json` and `.mcp.json` from `http://localhost/mcp` back to `https://mcp.kooboo.com` before public marketplace publishing.
+[MIT](./LICENSE) © 2026 Kooboo
