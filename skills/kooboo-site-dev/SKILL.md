@@ -13,9 +13,14 @@ Use this skill when creating, modifying, inspecting, or debugging Kooboo site st
 ## 1. Site Orientation (Read First)
 
 Before writing any code or creating objects:
-1. On account-level MCP, call `list_sites` and `select_site` to bind the target working site (or read `siteId` from `kooboo.json`), then call `get_site_overview` for platform metadata.
-2. Discover site functions via `function_discover` -> `use_function` -> `run_function`: call `get_site_info` (`tags: ["Core"]` or `["Settings"]`), `list_site_object` (`tags: ["SiteObjects"]`), and `read_object_text` to match existing conventions, layouts, CSS tokens, and routes.
-3. If writing backend logic or server scripts, inspect real declarations via `read_kscript_declarations` (`function_discover` -> `use_function` -> `run_function`).
+1. On account-level MCP, call `list_sites` and `select_site` to bind the target working site (or read `siteId` from `kooboo.json`), then call `get_site_overview` (on standalone `/_mcp`, `get_site_info` is exposed directly in `tools/list`).
+2. **Zero-site / starter template flow**: When the user wants a new site from an official template, discover `TemplateMarket` tools (`search_templates`, `get_template_detail`) via `function_discover` -> `use_function` -> `run_function`, then call `create_site({ name, templateId })`. Adapt imported templates in place:
+   - Inspect and preserve the template's native `Layout`, `View`, and CSS design tokens rather than rewriting from scratch.
+   - Update brand copy, navigation, images, and contact/inquiry forms in place via targeted patches.
+   - Wire any dynamic CMS lists or multilingual labels cleanly while matching existing bindings.
+   - Before delivery, audit pages and views to confirm zero leftover demo names, placeholder emails/phones, or broken asset links.
+3. Discover site functions via `function_discover` -> `use_function` -> `run_function`: call `list_site_object` (`tags: ["SiteObjects"]`) and `read_object_text` to match existing conventions, layouts, CSS tokens, and routes.
+4. If writing backend logic or server scripts, inspect real declarations via `read_kscript_declarations` (`function_discover` -> `use_function` -> `run_function`).
 
 ## 2. Frontend Architecture Selection
 
@@ -32,7 +37,7 @@ Choose the rendering route intentionally per page or application:
 - **Strictly synchronous**: Kooboo KScript executes synchronously in V8. **Never write `async`, `await`, or `Promise`** in `Api`, `CodeBlock`, `PageScript`, or `<script env="server">` blocks.
 - **Verify `k.*` APIs**: Never invent `k.*` helper methods or signatures from memory. Check `read_kscript_declarations` first; for specialized `k.*` modules (e.g., `k.mail`, `k.payment`, `k.net.http`), call `read_skill_resource({ "skillName": "kooboo-coding", "resourceName": "references/K-Script/<module>.md" })` on demand.
 - **Avoid web-chatbox-only flows**: Do **not** call `load_skill("kooboo-coding")` to replace this skill—its entry prompt references Kooboo web-chatbox-only tools (`run_subagent`, `read_editor_tool`, `ask_user_input`) unavailable in external IDEs.
-- **Database & Content safety**: Check table schemas (`list_database_table`) and ContentType schemas (`get_content_schema`) before querying or writing.
+- **Database & Content safety**: Check table names and columns (`list_database_table` -> `get_database_table({ name })`) and ContentType schemas (`get_content_schema`) before querying or writing.
 
 ## 4. Safe Editing & Embedded Asset Protection
 
@@ -43,12 +48,12 @@ Choose the rendering route intentionally per page or application:
 
 Discover platform lifecycle and site-level operations:
 - **Site lifecycle (top-level)**: Use `clone_site` to copy a site cleanly before risky refactors, and `update_site` (`published: true | false`) to toggle online status.
-- **Domains & bindings** (`tags: ["Settings"]` or `["Core"]` via `function_discover` -> `use_function` -> `run_function`): Inspect `list_available_domains` / `list_site_bindings`, and attach/detach domains with `add_site_binding` / `delete_site_binding`.
-- **Version history & safe rollback** (`tags: ["History"]`): Use `ListRecentHistory` / `ListObjectHistoryVersions` and always inspect changes with `CompareHistoryWithLatest` (or `CompareHistoryVersions`) before calling `RestoreHistoryToLog` or `UndoHistoryItem`.
+- **Domains & bindings** (`tags: ["Settings"]` via `function_discover` -> `use_function` -> `run_function`): Inspect `list_available_domains` / `list_site_bindings`, and attach/detach domains with `add_site_binding` / `delete_site_binding`.
+- **Version history & safe rollback** (`tags: ["History"]`): Use `list_recent_history` / `list_object_history_versions` and inspect object diffs with `compare_history_with_latest` (or `compare_history_versions`). Undo a single object change with `undo_history_item`; only call `restore_history_to_log` (which rolls back the **entire website** to that log point) when the user explicitly requests a full-site rollback after reviewing subsequent affected history items in `list_recent_history`.
 - **Server KScript logs & traffic analytics**:
   - Query server script errors via `query_code_logs` (`tags: ["ApplicationLog", "Development"]`).
   - Query PV/UV, top pages, and 404 anomalies via `tags: ["Analytics"]`.
 - **Verification closure**:
-  1. Run static verification (`verify_site_changes`) after multi-object or code edits and fix all reported issues immediately.
-  2. Check browser runtime diagnostics with `read_site_diagnostics` (`tags: ["Frontend", "Development"]`) and inspect visual layout with `take_screenshot` (`tags: ["Media", "Browser"]`).
+  1. Run static verification (`verify_site_changes`) with explicit `artifacts: [{ objectType, nameOrId }]` after multi-object or code edits, verify `checkedArtifacts` covers all edited objects (do not rely solely on `passed: true` when `artifacts` is omitted), and fix all reported issues immediately.
+  2. Check browser runtime diagnostics with `read_site_diagnostics` (`tags: ["Frontend", "Development"]`) and inspect visual layout by calling `take_screenshot` (`tags: ["Media", "Browser"]`) followed by `read_image` (`tags: ["Media"]`) passing either `{ path: result.savedPath }` or `{ imageId: result.image.imageId }` (mutually exclusive).
 - Do not claim runtime or visual acceptance solely from persistence if live rendering has not been checked.

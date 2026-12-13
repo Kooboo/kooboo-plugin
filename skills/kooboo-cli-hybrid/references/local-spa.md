@@ -65,4 +65,4 @@ site-root/
 - `spa:build` is idempotent and removes stale local hashed chunks.
 - `kb preflight --json` passes with `0` errors (no `/src/js/` or `/src/css/` URLs).
 - Every file under `src/js/assets/` and `src/css/assets/` carries its matching `@k-url /assets/...` header.
-- Protected environments are previewed with `--dry-run` before pushing; verify live chunk loading and dynamic imports via `read_site_diagnostics` / `take_screenshot`.
+- Protected environments are previewed with `--dry-run` before pushing; verify live chunk loading and dynamic imports via `read_site_diagnostics` and `take_screenshot` + `read_image`.

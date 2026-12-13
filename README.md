@@ -1,17 +1,30 @@
 # Kooboo Agent Plugin
 
-Official plugin for **Kooboo** — combining Kooboo's Remote MCP server (`https://mcp.kooboo.com`) with curated agent skills and dual-mode (`kb` CLI + MCP) guardrails.
+Launch **full-stack websites, headless CMS, built-in database & APIs, e-commerce, and multilingual SEO in minutes**—with instant live hosting and zero DevOps.
+
+| Concern | Traditional DIY Stack | Kooboo (`kooboo` plugin + `kb` CLI) |
+| :--- | :--- | :--- |
+| App & Templates | Separate Next.js / Astro starter + manual wiring | Official Template Market (`search_templates` + `create_site({ name, templateId })`) or Local SPA |
+| Backend & Data | Separate Postgres/Supabase + Auth + Edge functions | Built-in SQLite/IndexedDB tables, sync KScript JSON APIs, and `ContentType` headless CMS |
+| i18n, SEO & Shop | Multiple plugins + manual `hreflang` & sitemap scripts | Native multilingual labels, culture routing, `hreflang`, forms, analytics, and commerce |
+| Hosting & MCP | Separate Vercel/Cloudflare setup + custom MCP server | Instant live URLs + built-in `/mcp` & per-site custom `/_mcp` hosting (`mcp-tools/*.ts`) |
+
+## Key Workflows
+
+- **Template-First Launch**: Even on a brand-new account with zero sites, ask your agent to browse the Kooboo Template Market (`search_templates`), create a live site (`create_site({ name, templateId })`), customize brand/content/languages, and verify rendered screenshots.
+- **Host Custom Remote MCP Tools in 30 Seconds**: Drop synchronous TypeScript functions under `mcp-tools/*.ts` in a CLI project and run `kb push mcp-tools`, then enable standalone `/_mcp` in Site Settings for your authorized site team—Kooboo hosts the authenticated custom MCP server directly alongside your site's database and commerce data.
+- **Hybrid `kb` CLI + Remote MCP + Guardrails**: Combine local Git development (`kb preflight --json`, `kb push --git`, `kb deploy`, `kb check --json`) with Remote MCP (`Label`, `Content`, `Commerce`, analytics, rollback), backed by `protected: true` CLI locks and site-level `mcpReadOnly` protection.
 
 ## What's Inside
 
 - **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) point to `https://mcp.kooboo.com` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; use the local `devlocal` branch for `http://localhost/mcp` development).
 - **Manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` & `.codex-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, `.claude-plugin/plugin.json` provides Open-Plugin metadata for `npx plugins add`, `.cursor-plugin/plugin.json` enables native Cursor plugin discovery, and `.codex-plugin/plugin.json` enables native OpenAI Codex plugin discovery.
-- **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, the `load_skill("kooboo-coding")` boundary, synchronous KScript rules, and post-edit verification.
+- **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, `mcpReadOnly` respect, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
-  - `kooboo-site-dev`: Remote MCP site orientation, both Kooboo SSR binding modes (`k-*` directives & `<div env="server">` Vue-SSR) + Vue 3 CDN, synchronous KScript rules, safe `update_text_object` patching, domain bindings, history rollback, and `verify_site_changes` closure.
+  - `kooboo-site-dev`: Template Market site creation & in-place adaptation, SSR/Vue 3 CDN/Local SPA routing, synchronous KScript contracts, safe `update_text_object` patching, domains, rollback, and `verify_site_changes` closure.
   - `kooboo-cms-i18n`: ContentType schema-first CMS workflows, FormValues inspection, top-level `culture` rules for `set_label`, multilingual `culture` resolution & `hreflang` routing, and Commerce boundaries.
   - `kooboo-cli-hybrid`: Unified hybrid workflow combining local `src/` + root `images/`/`content-file/`/`mcp-tools/`, source-verified CLI/compiler/SPA/SSR/KScript `references/`, `.kooboo-ai/` `templates/`, `kb preflight --json`, `kb push`, `kb deploy`, and Remote MCP.
-- **Platform Adapter Templates (`adapters/`)**: Ready-to-use manifest templates for **Cursor**, OpenAI Codex, Anthropic Claude, DeepSeek Harness (DSH), ByteDance Trae, and the Official MCP Registry (`server.json`). Or configure both MCP and bundled skills automatically via `kb setup <client>`.
+- **Platform Adapter Templates (`adapters/`)**: Ready-to-use manifest templates for **Cursor**, OpenAI Codex, Anthropic Claude, DeepSeek Harness (DSH), ByteDance Trae, and the Official MCP Registry (`server.json`). Or configure both MCP and bundled skills/rules automatically via `kb setup <client>`.
 
 ## Local Testing & Usage
 

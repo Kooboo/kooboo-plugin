@@ -39,7 +39,7 @@ When a build, push, or remote page fails, isolate the layer before editing:
    Catches `async`/`await`/`Promise`, `k.req.services`, missing `@k-url`, `/src/js/` or `/src/css/` HTML refs, and `kooboo.json` secrets. Refresh stale types with `kb pull type`.
 2. **Local-vs-remote symmetry layer**:
    ```bash
-   kb check --level 2 --format json
+   kb check --level 2 --json
    kb read src/api/orders.ts --raw
    ```
    Confirms what is actually deployed on the target environment (`kb status --json` + MCP `select_site`).
@@ -49,4 +49,4 @@ When a build, push, or remote page fails, isolate the layer before editing:
    ```
    Or via Remote MCP: `query_code_logs` (`tags: ["ApplicationLog", "Development"]`) filtered by keyword or `traceId`.
 4. **Live rendering & visual verification (Remote MCP)**:
-   Run `verify_site_changes`, `read_site_diagnostics`, and `take_screenshot` on the locked site, then narrow-push (`kb push src/path/to/file --json`) once fixed.
+   Reproduce/diagnose the issue via `read_site_diagnostics` and `take_screenshot` + `read_image`, fix locally, run `kb preflight --json` and narrow-push (`kb push src/path/to/file --json`), then close the loop on the locked site with `verify_site_changes` (passing explicit `artifacts`), `read_site_diagnostics`, and `take_screenshot` + `read_image`.

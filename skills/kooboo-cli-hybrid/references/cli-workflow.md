@@ -10,6 +10,7 @@ Prefer browser OAuth 2.1 + PKCE login (`0600` credentials in `~/.kooboo/auth.jso
 kb login                     # Browser OAuth 2.1 PKCE login (--profile <name>, --server <origin>, --no-open)
 kb whoami --json             # Inspect active profile, orgId, and token expiration
 kb auth list                 # List saved profiles in ~/.kooboo/auth.json
+kb token create --name ci    # Personal access tokens for local/self-hosted servers (Kooboo Cloud uses kb login)
 kb logout                    # Remove default or --profile <name> credentials
 ```
 
@@ -48,7 +49,7 @@ kb pull src/api              # Narrow pull (never run "kb pull all" unless repla
 kb pull src/code/services
 kb pull images/gallery
 kb read src/api/orders.ts --raw   # Print remote resource source to stdout without touching disk
-kb check --format json            # Reconcile local vs remote symmetry (read-only; --level 1|2|3)
+kb check --json                   # Reconcile local vs remote symmetry (read-only; --level 1|2|3)
 kb log --json                     # Query current-week server code logs (--level, --keyword, --trace-id, --weeks)
 ```
 

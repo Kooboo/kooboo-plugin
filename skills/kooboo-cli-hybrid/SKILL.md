@@ -59,4 +59,4 @@ Mixing channels on the same object causes `kb push` / `kb sync` and MCP writes t
    kb push src/api/orders.ts --dry-run --json
    kb push src/api/orders.ts --json
    ```
-5. Close with Remote MCP verification (`verify_site_changes`, `query_code_logs`, `read_site_diagnostics`, `take_screenshot`) as appropriate.
+5. Close with Remote MCP verification (`verify_site_changes` passing explicit `artifacts: [{ objectType, nameOrId }]` and checking `checkedArtifacts`, plus `query_code_logs`, `read_site_diagnostics`, `take_screenshot` + `read_image`) as appropriate.

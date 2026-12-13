@@ -2,12 +2,12 @@
   "name": "kooboo",
   "displayName": "Kooboo",
   "version": "0.1.0",
-  "description": "Build websites, manage CMS content and multilingual labels, and work in hybrid kb CLI + Remote MCP workflows on Kooboo.",
+  "description": "Launch full-stack websites, headless CMS, built-in database & APIs, e-commerce, and multilingual SEO in minutes—with instant live hosting and zero DevOps.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Inspect my Kooboo site structure, content schemas, and multilingual configuration",
-    "Build or update a Kooboo site page with server-side KScript data and verify changes",
-    "Audit missing multilingual labels on my Kooboo site and translate them safely"
+    "Browse the Kooboo Template Market for a matching template, create a new site from it, customize it for my brand, and publish a live URL",
+    "Add German and Japanese translations to my site with proper hreflang SEO links",
+    "Create a product catalog CMS, list recent form inquiries, and inspect live traffic analytics"
   ],
   "author": {
     "name": "Kooboo",
@@ -17,11 +17,17 @@
   "repository": "https://github.com/Kooboo/kooboo-plugin",
   "license": "MIT",
   "keywords": [
-    "kooboo",
+    "website-builder",
+    "full-stack",
+    "headless-cms",
     "cms",
-    "mcp",
-    "kscript",
+    "multilingual",
     "i18n",
-    "website"
+    "seo",
+    "ecommerce",
+    "hosting",
+    "deploy",
+    "mcp",
+    "kooboo"
   ]
 }

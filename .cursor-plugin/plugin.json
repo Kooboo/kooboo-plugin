@@ -2,7 +2,7 @@
   "name": "kooboo",
   "displayName": "Kooboo",
   "version": "0.1.0",
-  "description": "Build websites, manage CMS content and multilingual labels, and work in hybrid kb CLI + Remote MCP workflows on Kooboo.",
+  "description": "Launch full-stack websites, headless CMS, built-in database & APIs, e-commerce, and multilingual SEO in minutes—with instant live hosting and zero DevOps.",
   "author": {
     "name": "Kooboo",
     "url": "https://www.kooboo.com"
@@ -12,12 +12,18 @@
   "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": [
-    "kooboo",
+    "website-builder",
+    "full-stack",
+    "headless-cms",
     "cms",
-    "mcp",
-    "kscript",
+    "multilingual",
     "i18n",
-    "website"
+    "seo",
+    "ecommerce",
+    "hosting",
+    "deploy",
+    "mcp",
+    "kooboo"
   ],
   "skills": "./skills/",
   "rules": "./rules/",

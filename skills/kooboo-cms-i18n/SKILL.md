@@ -15,7 +15,7 @@ Use this skill whenever reading or writing Kooboo **Content**, **Labels**, **For
 2. **List vs detail**: `list_content` returns item IDs and total counts without full field payloads—call `get_content` or `get_contents` whenever field values are needed.
 3. **Validate & write**: Validate payloads with `validate_content` when unsure, then write via `create_content`, `update_content`, or `update_contents`. Trust structured write receipts rather than re-reading every created record.
 4. **Deleting a Label**: When calling `delete_site_object` for a Label, pass `{ "objectType": "Label", "nameOrId": "<label-name-or-id>" }` (`nameOrId`, not `id`).
-5. **Form submissions**: Inspect form definitions and submitted inquiries via `list_forms` and `query_form_values` (`tags: ["Content", "Database"]`).
+5. **Form submissions**: Inspect form definitions and submitted inquiries via `list_forms` (`tags: ["Content", "SiteObjects"]`) and `list_form_values` (`tags: ["Content"]`).
 
 ## 2. Multilingual Labels (Critical `culture` Rule)
 
