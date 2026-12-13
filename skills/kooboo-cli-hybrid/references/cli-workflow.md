@@ -34,12 +34,14 @@ kb status --json             # Verify active env, auth source, protected flag, a
 
 > **Protected environments (`protected: true`)**: Read-only and dry-run commands (`status`, `pull`, `read`, `log`, `check`, `push --dry-run`, `deploy --dry-run`, `prune` without `--yes`) are allowed. Remote writes fail fast with `PROTECTED_ENV_BLOCKED` unless explicitly confirmed and invoked with `--allow-protected`.
 
-## 2. Offline Preflight & Type Declarations
+## 2. Offline Preflight, Type & Schema Dictionaries
 
 ```bash
 kb preflight --json          # Offline checks: compile, KScript red lines, HTML /src/(js|css) check, kooboo.json secret check
 kb preflight src/api --json  # Scope check to a specific directory or file
-kb pull type                 # Refresh kooboo.d.ts from the target site
+kb pull type                 # Refresh kooboo.d.ts + kooboo-schema.d.ts from the target site
+kb pull schema               # Generate kooboo-schema.d.ts (SQLite/DB tables, Content types/folders, cultures) + label.json
+kb read schema --json        # Inspect remote schema snapshot without modifying disk
 ```
 
 ## 3. Pulling, Reading, Checking & Server Logs
@@ -49,25 +51,46 @@ kb pull src/api              # Narrow pull (never run "kb pull all" unless repla
 kb pull src/code/services
 kb pull images/gallery
 kb read src/api/orders.ts --raw   # Print remote resource source to stdout without touching disk
+kb read label nav.home --json     # Inspect remote label values (or omit key for full label map)
 kb check --json                   # Reconcile local vs remote symmetry (read-only; --level 1|2|3)
 kb log --json                     # Query current-week server code logs (--level, --keyword, --trace-id, --weeks)
 ```
 
-## 4. Pushing, Pruning & Immutable Git Deployment
+## 4. Pushing, Drift Conflict Guard, Pruning & Immutable Git Deployment
 
-- **No-op skip**: `kb push` hashes/compares local text and binary files against the remote site and skips unchanged items (`skipped`, creating zero phantom edit logs). Pass `--force` only when intentionally overwriting identical content or repairing drift.
+- **No-op skip & Drift Guard (`.kooboo/sync-state.json`)**: `kb push` hashes/compares local text and binary files against the remote site and skips unchanged items (`skipped`, creating zero phantom edit logs). Pull and push also record local sync baselines in gitignored `.kooboo/sync-state.json`; if the remote resource changed outside your last pull/push, `kb push` fails fast with `REMOTE_DRIFT_CONFLICT` instead of silently overwriting it. Inspect remote changes with `kb read` / `kb pull` or pass `--force` to intentionally overwrite.
 - **`.pushignore`**: Place gitignore-style patterns in `.pushignore` at the project root to exclude build scratch or non-deployable paths.
 
 ```bash
 kb push src/api/v1/auth.ts --dry-run --json   # Preview without remote writes
 kb push src/api/v1/auth.ts --json             # Narrow push
 kb push --git --staged --json                 # Push Git staged changes (--unstaged / --commit <sha>)
-kb deploy --from <sha1> --to <sha2> --dry-run # Plan immutable Git artifact deployment (--apply-deletes, --resume)
+kb deploy --from <sha1> --to <sha2> --dry-run # Plan immutable Git artifact deployment (--apply-deletes, --resume, --overwrite-labels)
 kb prune src/js --yes                         # Preview without --yes first; requires explicit scope or check report
 kb sync                                       # Continuous file watcher; never enable by default without user consent
 ```
 
-## 5. Multi-Client IDE Setup
+## 5. Sites, Labels & CMS Content (`kb site`, `kb label`, `kb content`)
+
+These data/account commands are explicit opt-in and are **not** included in default `kb push all`:
+
+```bash
+kb site list --json                           # List sites in current server profile
+kb site info --json                           # Inspect active site configuration & enabled cultures
+kb site create <name> --json                  # Create a remote site without scaffolding a local directory
+
+kb label list [key] --json                    # List remote labels
+kb label pull                                 # Pull labels into root label.json (shortcut: kb pull label)
+kb label push                                 # Additive by default (creates missing keys/blank slots; preserves non-empty remote values)
+kb label push --overwrite                     # Overwrite non-empty remote label values from label.json (shortcut: kb push label)
+
+kb content list [folder] --json               # List folders or records inside a content folder
+kb content pull [folder] --json               # Pull content/_schema/{types,folders} + content/data/
+kb content push [folder] --dry-run --json     # Validate schemas, userKeys & relations against remote before writing
+kb content push [folder] --json               # Two-phase cycle-safe sync; additive by default (--overwrite to replace non-empty slots)
+```
+
+## 6. Multi-Client IDE Setup
 
 ```bash
 kb setup cursor --dry-run    # Preview config + bundled skills for cursor / claude / trae / dsh / codex / agy

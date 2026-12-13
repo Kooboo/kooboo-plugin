@@ -5,7 +5,7 @@ description: Manage Kooboo CMS content types, entries, and form submissions, aud
 
 # Kooboo CMS, Multilingual Labels, i18n Routing & Commerce
 
-Use this skill whenever reading or writing Kooboo **Content**, **Labels**, **FormValues**, or **Commerce** records over Remote MCP, or implementing multilingual `culture` resolution and `hreflang` links. These data records live remotely on the Kooboo site and cannot be synced through `kb` CLI code files—use this skill in both Pure MCP and Hybrid `kb` CLI projects.
+Use this skill whenever reading or writing Kooboo **Content**, **Labels**, **FormValues**, or **Commerce** records over Remote MCP, or implementing multilingual `culture` resolution and `hreflang` links. These records live outside default `kb push all` / `kb pull all` code assets: manage them via Remote MCP or the dedicated batch CLI commands (`kb label`, `kb content`) in terminal/CI workflows while keeping a single write channel per change.
 
 > **Prerequisite (Account-Level MCP)**: Ensure the target site is active via `select_site({ siteId })` (or pass `siteId` explicitly to `function_discover`, `use_function`, and `run_function`) before invoking CMS, Label, Form, Commerce, or Analytics functions.
 

@@ -16,7 +16,7 @@ Activate this skill whenever working inside a local Kooboo repository (`kooboo.j
 2. **Lock MCP and CLI to the exact same site**: Run `kb status --json` (or read the active environment in `kooboo.json`) to obtain `siteId`, and call Remote MCP `select_site({ siteId })` before invoking site-scoped MCP functions.
 3. **Authentication & multi-env**: Prefer OAuth login (`kb login` -> `~/.kooboo/auth.json`) + `kooboo.json` (`kb init`, `kb env list/add/use`). Legacy `.env` is fallback-only; never print tokens or passwords in replies.
 4. **No `<k-data>` by default**: Local CLI SSR uses `<script env="server">` + synchronous KScript unless the user or `.kooboo-ai/` spec explicitly requires `<k-data>`.
-5. **Refresh KScript declarations**: Run `kb pull type` whenever remote KScript/site types change so `kooboo.d.ts` stays current.
+5. **Refresh KScript & site schema declarations**: Run `kb pull type` (refreshes both `kooboo.d.ts` and `kooboo-schema.d.ts`) or `kb pull schema` (also refreshes `label.json`) whenever remote KScript, SQLite/DB tables, or Content types/folders change.
 
 ## 2. Progressive-Disclosure Reference Map
 
@@ -39,7 +39,8 @@ Never cross-write the same object from both local files and Remote MCP:
 | Asset Category | Authoritative Channel | Never Use |
 | :--- | :--- | :--- |
 | `src/` (`Page`, `View`, `Layout`, `Style`, `Script`, `Api`, `CodeBlock`, `PageScript`, `Job`, `Module`) + root `images/`, `content-file/`, `mcp-tools/` + SPA bundles | Local files + `kb push` / `kb deploy` | Remote MCP `create_page` / `update_text_object` |
-| `Label`, `Content`, `Commerce`, `FormValues`, domains, publish status, server logs, diagnostics & runtime verification | Remote MCP (`kooboo_mcp`) | Editing remote-only CMS data locally |
+| `Label` (`label.json`) & CMS `Content` (`content/_schema/`, `content/data/`) | Remote MCP (`kooboo_mcp`) OR explicit `kb label` / `kb content` | Default `kb push all` (nor mixing simultaneous CLI + MCP writes) |
+| `Commerce`, `FormValues`, domains, publish status, server logs, diagnostics & runtime verification | Remote MCP (`kooboo_mcp`) | Editing remote-only runtime data locally |
 
 Mixing channels on the same object causes `kb push` / `kb sync` and MCP writes to silently overwrite each other.
 
