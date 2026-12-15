@@ -37,23 +37,25 @@ kb status --json             # Verify active env, auth source, protected flag, a
 ## 2. Offline Preflight, Type & Schema Dictionaries
 
 ```bash
-kb preflight --json          # Offline checks: compile, KScript red lines, HTML /src/(js|css) check, kooboo.json secret check
-kb preflight src/api --json  # Scope check to a specific directory or file
-kb pull type                 # Refresh kooboo.d.ts + kooboo-schema.d.ts from the target site
-kb pull schema               # Generate kooboo-schema.d.ts (SQLite/DB tables, Content types/folders, cultures) + label.json
-kb read schema --json        # Inspect remote schema snapshot without modifying disk
+kb preflight --json                   # Offline checks: compile, KScript, HTML/Layout/CSS red lines, i18n redirects, secrets
+kb preflight src/api src/page --json  # Scope check to one or more directories or files
+kb pull type                          # Refresh kooboo.d.ts + kooboo-schema.d.ts from the target site
+kb pull schema                        # Generate kooboo-schema.d.ts (SQLite/DB tables, Content types/folders, cultures) + label.json
+kb read schema --json                 # Inspect remote schema snapshot without modifying disk
 ```
 
 ## 3. Pulling, Reading, Checking & Server Logs
 
 ```bash
-kb pull src/api              # Narrow pull (never run "kb pull all" unless replacing/bootstrapping the repo)
+kb pull src/api                       # Narrow pull (never run "kb pull all" unless replacing/bootstrapping the repo)
 kb pull src/code/services
 kb pull images/gallery
-kb read src/api/orders.ts --raw   # Print remote resource source to stdout without touching disk
-kb read label nav.home --json     # Inspect remote label values (or omit key for full label map)
-kb check --json                   # Reconcile local vs remote symmetry (read-only; --level 1|2|3)
-kb log --json                     # Query current-week server code logs (--level, --keyword, --trace-id, --weeks)
+kb read src/api/orders.ts --raw       # Print remote resource source to stdout without touching disk
+kb read label nav.home --json         # Inspect remote label values (or omit key for full label map)
+kb check --summary-only --json             # Quick existence summary (defaults to --level 1; add --level 3 for content verification)
+kb check src/api src/page --level 3 --diff-only # Show out-of-sync items comparing actual deployed contents
+kb log --json                         # Query current-week server code logs (--level, --keyword, --trace-id, --weeks)
+kb log --type errors --json           # Query server site/API/page monitoring errors (code | errors | api-errors | page-errors)
 ```
 
 ## 4. Pushing, Drift Conflict Guard, Pruning & Immutable Git Deployment
@@ -62,9 +64,9 @@ kb log --json                     # Query current-week server code logs (--level
 - **`.pushignore`**: Place gitignore-style patterns in `.pushignore` at the project root to exclude build scratch or non-deployable paths.
 
 ```bash
-kb push src/api/v1/auth.ts --dry-run --json   # Preview without remote writes
-kb push src/api/v1/auth.ts --json             # Narrow push
-kb push --git --staged --json                 # Push Git staged changes (--unstaged / --commit <sha>)
+kb push src/api/v1/auth.ts src/page/login.html --dry-run --json  # Preview multiple targets without remote writes
+kb push src/api/v1/auth.ts --json                                # Narrow push (supports multiple target paths)
+kb push --git --staged --json                                    # Push Git staged changes (--unstaged / --commit <sha>)
 kb deploy --from <sha1> --to <sha2> --dry-run # Plan immutable Git artifact deployment (--apply-deletes, --resume, --overwrite-labels)
 kb prune src/js --yes                         # Preview without --yes first; requires explicit scope or check report
 kb sync                                       # Continuous file watcher; never enable by default without user consent

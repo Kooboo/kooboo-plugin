@@ -29,6 +29,7 @@ Before generating non-trivial code in an unfamiliar area, read only the minimal 
 | Choosing SSR vs Local SPA; SSR layouts, views & binding modes | [references/ssr-templates.md](./references/ssr-templates.md) |
 | Local Vite/Vue/React SPA build (`scripts/build-kooboo.mjs`), `@k-url` & routing | [references/local-spa.md](./references/local-spa.md) |
 | Synchronous KScript (`Api`, `CodeBlock`, `Job`), SQLite & on-demand `k.*` lookup | [references/kscript-backend.md](./references/kscript-backend.md) |
+| Concise built-in `k.*` API quick reference (`DB.sqlite`, `request`, `response`, `cookie`, `multilingual`) | [references/kscript-quickref.md](./references/kscript-quickref.md) |
 | Inspecting unfamiliar repos, `.kooboo-ai/` specs & 4-layer debugging | [references/project-specs-and-debug.md](./references/project-specs-and-debug.md) |
 | Bootstrapping `.kooboo-ai/` spec templates | [templates/project-spec/README.md](./templates/project-spec/README.md) |
 
@@ -51,13 +52,13 @@ Mixing channels on the same object causes `kb push` / `kb sync` and MCP writes t
    ```bash
    kb preflight --json
    ```
-   Fix any reported `error` (`kscript/no-async`, `kscript/no-await`, `kscript/no-promise`, `kscript/no-invented-req-services`, `html/no-local-asset-prefix`, `compile/prepare-failed`, `config/no-plaintext-secrets`) before pushing. Run project build/typecheck (`pnpm build` / `tsc --noEmit`) when configured.
+   Fix any reported `error` (`kscript/no-async`, `kscript/no-await`, `kscript/no-promise`, `kscript/no-invented-req-services`, `kscript/no-invalid-query`, `kscript/no-invalid-cookie`, `html/no-local-asset-prefix`, `html/layout-missing-placeholder`, `html/placeholder-outside-layout`, `html/page-placeholder-mismatch`, `html/duplicate-k-attribute`, `html/server-script-browser-dom`, `html/client-script-server-api`, `css/no-tailwind-apply`, `compile/prepare-failed`, `config/no-plaintext-secrets`) and review `warning` findings (`html/form-k-attribute`, `i18n/hardcoded-redirect`, `config/gitignore-hygiene`) before pushing. Run project build/typecheck (`pnpm build` / `tsc --noEmit`) when configured.
 3. **Protected environments (`protected: true` in `kooboo.json`)**:
-   - Read-only and dry-run commands (`kb status --json`, `kb pull`, `kb read`, `kb log`, `kb check`, `kb push --dry-run --json`, `kb deploy --dry-run`, `kb prune`) are safe.
+   - Read-only and dry-run commands (`kb status --json`, `kb pull`, `kb read`, `kb log`, `kb log --type errors --json`, `kb check --summary-only --json`, `kb check --diff-only --json`, `kb push <target> --dry-run --json`, `kb deploy --dry-run`, `kb prune`) are safe.
    - Never pass `--allow-protected` or run `kb sync` / `kb prune --yes` without previewing diffs first and obtaining explicit user confirmation.
-4. **Push narrowly** (unchanged text and binary files are automatically skipped by `kb push` without creating phantom server logs):
+4. **Push narrowly** (supports multiple paths in one command; unchanged files are skipped automatically):
    ```bash
-   kb push src/api/orders.ts --dry-run --json
-   kb push src/api/orders.ts --json
+   kb push src/api/orders.ts src/page/orders.html --dry-run --json
+   kb push src/api/orders.ts src/page/orders.html --json
    ```
-5. Close with Remote MCP verification (`verify_site_changes` passing explicit `artifacts: [{ objectType, nameOrId }]` and checking `checkedArtifacts`, plus `query_code_logs`, `read_site_diagnostics`, `take_screenshot` + `read_image`) as appropriate.
+5. Close with Remote MCP verification (`verify_site_changes({ "artifacts": [{ "objectType": "...", "nameOrId": "..." }] })` or bulk `verify_site_changes({ "scope": "all" })`, checking `checkedArtifacts`, plus `query_code_logs`, `list_error_logs`, `read_site_diagnostics`, `take_screenshot({ "url": "/", "ephemeral": true })`—which returns inline without saving to the Media Library, or pass `savedPath`/`imageId` to `read_image` when saving—or `kb log --type errors --json`) as appropriate. On online servers where `read_site_diagnostics` is unavailable (`browser_diagnostics_unavailable`) or remote `take_screenshot` does not wait for async ES-module SPA hydration, prefer your IDE's local browser/DevTools tool for public SPA rendering and console/network verification alongside MCP server logs.

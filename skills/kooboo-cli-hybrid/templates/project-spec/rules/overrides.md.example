@@ -1,6 +1,6 @@
 # Project Override Rules
 
-Rules here **override** the default conventions of `kooboo-cli-hybrid`. Any override that conflicts with Kooboo compiler or V8 synchronous KScript rules is invalid.
+Rules here **override** the default conventions of `kooboo-cli-hybrid`. Any override that conflicts with Kooboo compiler or synchronous server KScript rules is invalid.
 
 ## Examples
 

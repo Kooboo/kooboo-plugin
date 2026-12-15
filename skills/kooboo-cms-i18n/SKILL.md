@@ -66,6 +66,8 @@ Key platform mechanics:
 - **Language switcher & `hreflang` / `canonical` URLs**:
   - Use `k.site.multilingual.getLangUrl(currentPath, targetCulture)` or strip the active culture prefix before building alternate URLs so `/zh/products` produces `/products` for the default culture (unprefixed) and `/de/products` for `de`.
   - Always include `<link rel="alternate" hreflang="x-default" ...>` pointing to the default-culture URL.
+- **Enabling or inspecting site cultures via MCP**:
+  - Discover `get_site_info` and `update_site_settings` (`function_discover({ "tags": ["Settings"] })` -> `use_function` -> `run_function`) to inspect or enable `isMultiLingual`, `defaultCulture`, `enableSitePath`, and `cultures` on the active site.
 
 ## 4. Commerce & Analytics Boundaries
 

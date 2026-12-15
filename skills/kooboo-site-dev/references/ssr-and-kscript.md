@@ -29,7 +29,7 @@ When `<script env="server">` is standalone and the HTML markup containers do **n
 ### Mode B: Container `env="server"` Vue-SSR Mode
 
 When an HTML container explicitly sets `env="server"` (e.g. `<div env="server">...</div>`):
-- The server activates `IsInServerState` for that subtree and evaluates Vue-style server syntax:
+- The server enables Vue-style server template evaluation for that subtree:
   - `{{ expr }}` (HTML-escaped text) and `{{{ rawHtml }}}` (raw unescaped HTML)
   - `:attr="expr"` / `v-bind:attr="expr"`
   - `v-for` / `k-for`, `v-if` / `k-if`, plus `k-*` attributes
@@ -51,16 +51,22 @@ When an HTML container explicitly sets `env="server"` (e.g. `<div env="server">.
 > - `env="server"` is inherited by all descendants. Any `<script>` placed **inside** an `env="server"` container executes on the server as KScript unless explicitly marked `<script env="client">` (or placed outside the container).
 > - If you need a client-side Vue/JS island inside an `env="server"` container so the server leaves its `{{ }}` / `:attr` untouched for the browser, mark that inner wrapper with `env="client"`, `v-pre`, or `k-pre`.
 
-## 2. Standard `k-*` Binding Rules & Pitfalls
+## 2. Layouts, Placeholders & Standard `k-*` Binding Rules
 
+- **Layout (`k-placeholder="main"`) vs Page (`<placeholder id="main">`)**:
+  - Inside a **`Layout`**, declare content slots using the **`k-placeholder` attribute** on an element (e.g., `<main k-placeholder="main"></main>`)—**never** write `<placeholder id="main">` in a Layout.
+  - Inside a **`Page`**, bind to the layout with `<layout id="main">` and fill each slot with `<placeholder id="main">...</placeholder>` tags.
 - **Link URLs (`href` vs `k-href` vs `k-attribute`)**:
   - Use native `href="/detail/{item.id}"` for local paths with variable segments.
-  - When a variable holds a complete runtime URL (e.g. from `k.site.multilingual.getLangUrl(...)`), use `k-href="{fullUrl}"` or `k-href="fullUrl"`.
+  - When a variable holds a complete runtime URL (e.g. from `k.site.multilingual.getLangUrl(...)`), use `k-href="{fullUrl}"` (or `k-href="fullUrl"`) or `k-attribute="href fullUrl"`.
   - Special schemes (`mailto:`, `tel:`) bypass native `href` interpolation—use `k-attribute="href mailto:{contact.email}"` or `k-attribute="href tel:{contact.phone}"`.
+- **Single `k-attribute` & `<form>` / `<html>` caveats**:
+  - Put all dynamic attributes on an element inside **one** `k-attribute` separated by `;`: `k-attribute="src imgUrl; alt 'Banner'; class {active: isActive, muted: !isActive}"` (never repeat `k-attribute` twice on the same tag).
+  - Avoid putting `k-attribute` directly on `<form>` (wrap it in `<div env="server">` using `:action`, or bind dynamic values on child inputs), and avoid placing `k-content`/`k-if`/`k-for` directly on `<html>`.
 - **No JS operators inside `k-attribute` or `{var}`**:
   - `k-attribute` and `{var}` do **not** evaluate `+` concatenation or arithmetic (e.g. `{page - 1}`). Precompute strings/numbers in `<script env="server">` first, then bind the variable.
-  - Separate multiple attributes in `k-attribute` with `;`: `k-attribute="src imgUrl; alt 'Banner'; class {active: isActive, muted: !isActive}"`.
 - **Importing CodeBlocks into SSR templates**:
+  - Over pure Remote MCP (no local compiler), import dot-named CodeBlocks directly (`from "./Services.Blog"`). When working in a local `kb` CLI project, import via `"code/services/blog"` and `kb push` compiles/restores it automatically:
   ```html
   <script type="module" env="server">
     import { getFeaturedPosts } from "./Services.Blog";
@@ -72,13 +78,13 @@ When an HTML container explicitly sets `env="server"` (e.g. `<div env="server">.
   </article>
   ```
 
-## 3. Synchronous KScript & CLR Proxy Rules
+## 3. Synchronous KScript & Data Rules
 
-- **Zero `async` / `await` / `Promise`**: KScript runs synchronously in V8. Any `async`, `await`, or `Promise` fails at runtime/preflight.
-- **CLR proxy immutability**: Results returned by `k.*` queries (Content, Commerce, DB) are often runtime proxy objects. Do **not** mutate them (`item.extra = ...`) or spread them (`{ ...item }`) before template binding; build plain projected objects `{ id: item.id, title: item.title }` when reshaping data.
-- **Named SQLite parameters**: Always use `@name` placeholders instead of string concatenation or positional `?`:
+- **Zero `async` / `await` / `Promise`**: KScript runs synchronously on the server. Any `async`, `await`, or `Promise` fails at runtime/preflight.
+- **Query result projection**: Results returned by `k.*` queries (Content, Commerce, DB) should be projected into plain objects (`{ id: item.id, title: item.title }`) before mutating properties (`item.extra = ...`), spreading (`{ ...item }`), or returning JSON.
+- **Named SQLite parameters, real columns & aliases**: Always use `@name` placeholders instead of string concatenation, avoid `SELECT _id`, and alias `count` or aggregate columns explicitly (`SELECT count AS total_count` / `COUNT(*) AS total`):
   ```js
-  var rows = k.DB.sqlite.query("SELECT * FROM orders WHERE status = @status", { status: "paid" });
+  var rows = k.DB.sqlite.query("SELECT id, title FROM orders WHERE status = @status", { status: "paid" });
   ```
-- **API handler structure**: Use `k.api.get("action", (...args) => ...)` and `k.api.post("action", (body) => ...)`, reading query params from `k.request.queryString.<key>`, form fields from `k.request.form.get(key)`, and files from `k.request.files`. Always inspect real declarations via `read_kscript_declarations` first.
+- **API & cookie accessors**: Use `k.api.get("action", (...args) => ...)` and `k.api.post("action", (body) => ...)`, reading query params from `k.request.queryString.<key>` / `k.request.queryString.get("key")` (never `k.request.query`), cookies via `k.cookie.get(name)` / `k.cookie.remove(name)` (never `k.request.cookies` or `k.cookie.delete()`), form fields from `k.request.form.get(key)`, and files from `k.request.files`. Always inspect real declarations via `read_kscript_declarations` first.
 - **Client-rendered Vue 3 CDN**: For no-build Vue 3 apps over pure MCP, read `read_skill_resource({ "skillName": "kooboo-coding", "resourceName": "references/Frontend/cdn-vue/index.md" })`.

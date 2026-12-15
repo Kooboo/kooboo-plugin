@@ -36,17 +36,19 @@ When a build, push, or remote page fails, isolate the layer before editing:
    ```bash
    kb preflight --json
    ```
-   Catches `async`/`await`/`Promise`, `k.req.services`, missing `@k-url`, `/src/js/` or `/src/css/` HTML refs, and `kooboo.json` secrets. Refresh stale types with `kb pull type`.
+   Catches `async`/`await`/`Promise`, `k.req.services`, `k.request.query`, `k.request.cookies`, `k.cookie.delete()`, missing `k-placeholder` / mismatched `<placeholder id>`, Tailwind `@apply`, `/src/js/` or `/src/css/` HTML refs, hardcoded multilingual redirects, and `kooboo.json` secrets. Refresh stale types with `kb pull type`.
 2. **Local-vs-remote symmetry layer**:
    ```bash
-   kb check --level 2 --json
+   kb check --summary-only --json
+   kb check --level 3 --diff-only --json
    kb read src/api/orders.ts --raw
    ```
-   Confirms what is actually deployed on the target environment (`kb status --json` + MCP `select_site`).
+   Defaults to `--level 1` (names/existence only); use `--level 3` to verify deployed content matches local files on the target environment (`kb status --json` + MCP `select_site`).
 3. **Server runtime logs**:
    ```bash
    kb log --level error --json
+   kb log --type errors --json
    ```
-   Or via Remote MCP: `query_code_logs` (`tags: ["ApplicationLog", "Development"]`) filtered by keyword or `traceId`.
+   Or via Remote MCP: `query_code_logs` (`tags: ["ApplicationLog", "Development"]`, supports `keyword` / `traceId`) and `list_error_logs` (`tags: ["Analytics"]`, supports `type`, `keyword`, dates, status).
 4. **Live rendering & visual verification (Remote MCP)**:
-   Reproduce/diagnose the issue via `read_site_diagnostics` and `take_screenshot` + `read_image`, fix locally, run `kb preflight --json` and narrow-push (`kb push src/path/to/file --json`), then close the loop on the locked site with `verify_site_changes` (passing explicit `artifacts`), `read_site_diagnostics`, and `take_screenshot` + `read_image`.
+   Reproduce/diagnose the issue via `read_site_diagnostics` and `take_screenshot({ "url": "/", "ephemeral": true })` (returns inline without saving to the Media Library; if saving non-ephemerally, pass `savedPath` / `imageId` to `read_image`), fix locally, run `kb preflight --json` and narrow-push (`kb push src/path/to/file --json`), then close the loop on the locked site with `verify_site_changes` (passing explicit `artifacts` or `scope: "all"`), `read_site_diagnostics`, and `take_screenshot({ "url": "/", "ephemeral": true })`.
