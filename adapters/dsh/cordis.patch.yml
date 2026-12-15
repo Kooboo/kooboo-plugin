@@ -1,0 +1,16 @@
+# DeepSeek Harness (DSH 0.3+) profile patch for Kooboo MCP
+# Install into ~/.dsh/profiles/<profile>/cordis.patch.yml or package as a config-only bundle.
+# Default uses DSH OAuth 2.1 + dynamic client registration (triggered via mcp-manager).
+# For headless/PAT usage, replace `oauth:` with `headers: { Authorization: 'Bearer ${credential:KOOBOO_MCP_TOKEN}' }`
+# (never combine `oauth` and `Authorization` headers in the same server entry).
+
+- insert:
+    - id: mcp-server-kooboo
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: kooboo
+        transport: streamable-http
+        url: https://mcp.kooboo.com
+        oauth:
+          credentialKey: kooboo-mcp-oauth
+        toolCallTimeoutMs: 120000
