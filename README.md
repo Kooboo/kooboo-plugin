@@ -17,7 +17,7 @@ Launch **full-stack websites, headless CMS, built-in database & APIs, e-commerce
 
 ## What's Inside
 
-- **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) point to `https://mcp.kooboo.com` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; use the local `devlocal` branch for `http://localhost/mcp` development).
+- **Remote MCP (`mcp_config.json` & `.mcp.json`)**: `mcp_config.json` (Antigravity) and `.mcp.json` (Open-Plugin / `npx plugins add` for Cursor, Claude Code, Codex, Kimi Code, VS Code, Copilot CLI, Grok) point to `https://mcp.kooboo.com` (OAuth 2.1 PKCE-protected Streamable HTTP MCP gateway; use `kb mcp` from `@kooboo/cli` for local or multi-profile server switching).
 - **Manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` & `.codex-plugin/plugin.json`)**: Root `plugin.json` targets Antigravity, `.claude-plugin/plugin.json` provides Open-Plugin metadata for `npx plugins add`, `.cursor-plugin/plugin.json` enables native Cursor plugin discovery, and `.codex-plugin/plugin.json` enables native OpenAI Codex plugin discovery.
 - **Guardrails (`rules/AGENTS.md`)**: Enforces dual-mode single-ownership boundaries, the `function_discover` -> `use_function` -> `run_function` invocation protocol, `mcpReadOnly` respect, synchronous KScript rules, and post-edit verification.
 - **Skills (`skills/`)**:
