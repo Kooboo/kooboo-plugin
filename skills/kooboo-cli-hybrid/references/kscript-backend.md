@@ -40,6 +40,7 @@ k.api.post("create", (body: { sku: string; qty: number }) => {
 ```
 
 - **Request accessors**: `k.request.queryString.<key>` or `k.request.queryString.get("key")` (never `k.request.query`), `k.cookie.get(name)` / `k.cookie.remove(name)` (never `k.request.cookies` or `k.cookie.delete()`), `k.api.post("action", (body) => ...)`, `k.request.form.get(key)`, `k.request.files`.
+- **File uploads (32 MB Jint limit)**: **Never** read `file.bytes` (even `.length`, `k.file.writeBinary(..., file.bytes)`, or `k.security.toBase64(file.bytes)`) — Jint expands `.NET byte[]` ~40× and throws `MemoryLimitExceededException` on ~1 MB+ files. Validate `file.contentType` / extension via an explicit allowlist, call `const info = file.save(relPath)`, then check `info.size` and clean up with `k.file.delete(relPath)` if empty or oversized.
 - **Response consistency**: Reuse the project's existing response wrapper (`successResponse` / `failResponse` or `k.response.json(...)`) rather than inventing a second envelope.
 
 ## 3. CodeBlocks, Imports & Data Access (`src/code/**/*.ts`)

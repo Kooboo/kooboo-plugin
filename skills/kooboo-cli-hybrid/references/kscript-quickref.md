@@ -26,7 +26,7 @@ Common query rules:
 - `k.request.body` (`string`)
 - `k.request.headers` (`k.request.headers.get("Authorization")`)
 - `k.request.method`, `k.request.url`, `k.request.host`, `k.request.clientIp`, `k.request.culture`
-- `k.request.files`: uploaded file array (`item.fileName`, `item.save(...)`)
+- `k.request.files`: uploaded file array (`item.fileName`, `item.contentType`, `item.save(relPath)`) — **never** read `item.bytes` in Jint (~40× expansion hits the 32 MB `MemoryLimitExceededException` on ~1 MB+ uploads); save with `const info = item.save(relPath)`, then check `info.size` and call `k.file.delete(relPath)` if empty or oversized
 
 ## Response & Cookies (`k.response`, `k.cookie`)
 
