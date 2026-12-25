@@ -24,7 +24,7 @@ Launch **full-stack websites, headless CMS, built-in database & APIs, e-commerce
   - `kooboo-site-dev`: Template Market site creation & in-place adaptation, SSR/Vue 3 CDN/Local SPA routing, synchronous KScript contracts, safe `update_text_object` patching, domains, rollback, and `verify_site_changes` closure.
   - `kooboo-cms-i18n`: ContentType schema-first CMS workflows, FormValues inspection, top-level `culture` rules for `set_label`, multilingual `culture` resolution & `hreflang` routing, and Commerce boundaries.
   - `kooboo-cli-hybrid`: Unified hybrid workflow combining local `src/` + root `images/`/`content-file/`/`mcp-tools/`, source-verified CLI/compiler/SPA/SSR/KScript `references/`, `.kooboo-ai/` `templates/`, `kb preflight --json`, `kb push`, `kb deploy`, and Remote MCP.
-- **Platform Adapter Templates (`adapters/`)**: Ready-to-use manifest templates for **Cursor**, OpenAI Codex, Anthropic Claude, DeepSeek Harness (DSH), ByteDance Trae, and the Official MCP Registry (`server.json`). Or configure both MCP and bundled skills/rules automatically via `kb setup <client>`.
+- **Platform Adapter Templates (`adapters/`)**: Ready-to-use manifest templates for **Cursor**, OpenAI Codex, Anthropic Claude, DeepSeek Harness (DSH — also packaged as the publishable zero-build bundle `@kooboo/dsh-plugin` with a native Plugins-page OAuth account panel), ByteDance Trae, and the Official MCP Registry (`server.json`). Or configure both MCP and bundled skills/rules automatically via `kb setup <client>`.
 
 ## Local Testing & Usage
 
@@ -86,6 +86,16 @@ kb setup claude --no-skills   # Optional: skip installing skills
 Supported clients: `cursor`, `claude`, `trae`, `dsh`, `codex`, `agy`.
 
 Manual setup templates are also available under `adapters/` (`adapters/cursor/`, `adapters/claude/`, `adapters/codex/`, `adapters/trae/`, `adapters/dsh/`, `adapters/registry/`).
+
+### 4. DeepSeek Harness (DSH)
+
+Install the zero-build `@kooboo/dsh-plugin` bundle (Remote MCP with OAuth 2.1, a native **Connect Kooboo** account panel on the Plugins page, and the three bundled Kooboo skills):
+
+```bash
+dsh plugin --profile web add @kooboo/dsh-plugin
+```
+
+On DSH Desktop, open **Plugins**, click **Add plugin**, and install `@kooboo/dsh-plugin` directly (do not use `--profile web`). See [adapters/dsh/README.md](adapters/dsh/README.md) for local installs and headless PAT configuration.
 
 ## License
 

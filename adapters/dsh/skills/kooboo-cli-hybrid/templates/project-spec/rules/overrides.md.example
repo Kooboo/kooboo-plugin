@@ -1,0 +1,9 @@
+# Project Override Rules
+
+Rules here **override** the default conventions of `kooboo-cli-hybrid`. Any override that conflicts with Kooboo compiler or synchronous server KScript rules is invalid.
+
+## Examples
+
+<!-- - Use { code, data, message } as the standard API response envelope -->
+<!-- - Prefix all REST endpoints with /api/v2/ -->
+<!-- - Isolate SPA under /admin so public SSR pages remain unaffected -->

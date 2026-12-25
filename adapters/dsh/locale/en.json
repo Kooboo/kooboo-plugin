@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kooboo",
+    "description": "Connects DeepSeek Harness to Kooboo Remote MCP (https://mcp.kooboo.com) via OAuth 2.1 (or an optional Personal Access Token override in your profile patch) and bundles three skills: kooboo-site-dev, kooboo-cms-i18n, and kooboo-cli-hybrid. Use it to create and deploy full-stack websites, manage headless CMS content, multilingual Labels, hreflang SEO, Commerce, forms, analytics, and hybrid kb CLI workflows. Disabling this plugin cleanly unmounts the Kooboo MCP server and skills."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "@kooboo/dsh-plugin",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness bundle for Kooboo: Remote MCP (OAuth 2.1) plus bundled site-dev, CMS/i18n, and kb CLI hybrid skills.",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "author": {
+    "name": "Kooboo",
+    "url": "https://www.kooboo.com"
+  },
+  "icon": "icon.svg",
+  "homepage": "https://github.com/Kooboo/kooboo-plugin/tree/main/adapters/dsh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kooboo/kooboo-plugin.git",
+    "directory": "adapters/dsh"
+  },
+  "bugs": {
+    "url": "https://github.com/Kooboo/kooboo-plugin/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "kooboo",
+    "mcp",
+    "skills",
+    "website-builder",
+    "headless-cms",
+    "multilingual",
+    "seo"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.3.0-0 <0.5.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "sync-skills": "node scripts/sync-skills.mjs",
+    "check-skills": "node scripts/sync-skills.mjs --check",
+    "prepack": "node scripts/sync-skills.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

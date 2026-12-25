@@ -1,0 +1,20 @@
+# Routing Spec
+
+## URL Map
+
+| Path | Page File | Notes |
+| :--- | :--- | :--- |
+| `/` | `src/page/home.html` | Home page |
+| | | |
+
+## API Prefix
+
+- Example: `/api/v1/...`
+
+## Multilingual (if applicable)
+
+<!-- Prefix routing, language switcher, hreflang conventions -->
+
+## Auth Routes (if applicable)
+
+<!-- Login, signup, protected route guards -->

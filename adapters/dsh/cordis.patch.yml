@@ -1,8 +1,10 @@
-# DeepSeek Harness (DSH 0.3+) profile patch for Kooboo MCP
-# Install into ~/.dsh/profiles/<profile>/cordis.patch.yml or package as a config-only bundle.
-# Default uses DSH OAuth 2.1 + dynamic client registration (triggered via mcp-manager).
-# For headless/PAT usage, replace `oauth:` with `headers: { Authorization: 'Bearer ${credential:KOOBOO_MCP_TOKEN}' }`
-# (never combine `oauth` and `Authorization` headers in the same server entry).
+# DeepSeek Harness (DSH 0.3+) bundle patch for Kooboo (@kooboo/dsh-plugin)
+# 1. Connects to Kooboo Remote MCP (https://mcp.kooboo.com) via DSH OAuth 2.1 + DCR.
+#    For headless/PAT usage, replace `oauth:` with
+#    `headers: { Authorization: 'Bearer ${credential:KOOBOO_MCP_TOKEN}' }`
+#    (never combine `oauth` and `Authorization` headers in the same server entry).
+# 2. Mounts Kooboo's bundled skills (kooboo-site-dev, kooboo-cms-i18n, kooboo-cli-hybrid)
+#    as an isolated read-only provider at rank 600 (project/user skills still override).
 
 - insert:
     - id: mcp-server-kooboo
@@ -12,5 +14,14 @@
         transport: streamable-http
         url: https://mcp.kooboo.com
         oauth:
-          credentialKey: kooboo-mcp-oauth
+          credentialKey: mcp-client/kooboo-mcp-oauth
         toolCallTimeoutMs: 120000
+    - id: kooboo-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: kooboo
+        includeDefaultRoots: false
+        watch: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(ctx.baseUrl).resolve('@kooboo/dsh-plugin/package.json')), 'skills')
+    - id: kooboo-account
+      name: '@kooboo/dsh-plugin'

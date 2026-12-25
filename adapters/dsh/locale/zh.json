@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kooboo",
+    "description": "通过 OAuth 2.1（也支持在 profile 补丁中改为个人访问令牌）将 DeepSeek Harness 连接到 Kooboo 远程 MCP 服务（https://mcp.kooboo.com），并内置 kooboo-site-dev、kooboo-cms-i18n、kooboo-cli-hybrid 三个技能。可用于全栈建站与部署、无头 CMS 内容、多语言 Label 与 hreflang SEO、电商、表单、流量分析，以及与 kb CLI 协同的混合开发工作流。禁用插件后会干净地卸载 Kooboo MCP 服务与内置技能。"
+  }
+}
