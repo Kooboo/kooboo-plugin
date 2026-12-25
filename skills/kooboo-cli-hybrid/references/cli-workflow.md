@@ -67,7 +67,7 @@ kb log --type errors --json           # Query server site/API/page monitoring er
 kb push src/api/v1/auth.ts src/page/login.html --dry-run --json  # Preview multiple targets without remote writes
 kb push src/api/v1/auth.ts --json                                # Narrow push (supports multiple target paths)
 kb push --git --staged --json                                    # Push Git staged changes (--unstaged / --commit <sha>)
-kb deploy --from <sha1> --to <sha2> --dry-run # Plan immutable Git deployment (paired Live blocked with GO_LIVE_PAIRED_SITE_BLOCKED unless --force-live; on Go-Live sites deploy to -e dev then run kb go-live push -e dev)
+kb deploy --from <sha1> --to <sha2> --dry-run # Local plan only (does NOT probe remote Go-Live pairing). On paired Live sites real deploy fails with GO_LIVE_PAIRED_SITE_BLOCKED unless --force-live is passed alongside --allow-protected; prefer deploy to -e dev then kb go-live push -e dev
 kb prune src/js --yes                         # Preview without --yes first; requires explicit scope or check report
 kb sync                                       # Continuous file watcher; never enable by default without user consent
 ```
@@ -77,18 +77,18 @@ kb sync                                       # Continuous file watcher; never e
 These data/account commands are explicit opt-in and are **not** included in default `kb push all`:
 
 ```bash
-kb site list --json                           # List sites with Env column (hides paired __dev_* sites by default)
-kb site list --all --json                     # Include hidden __dev_* peer development sites
+kb site list --json                           # JSON returns sites[] with environment, environmentStatus, peerSiteId, hiddenAsPeerEnvironment (omits hidden __dev_* peers by default)
+kb site list --all --json                     # Request includeHiddenDev=true to include accessible hidden __dev_* peer sites
 kb site info --json                           # Inspect active site configuration, isProduction, isApp & cultures
 kb site create <name> --json                  # Create a remote site without scaffolding a local directory
 
-kb go-live status --json                      # Inspect Dev/Live pairing, stage, bindings & pending counts
-kb go-live changes --json                     # List pending Dev -> Live changes (--include-storage)
-kb go-live diff --log-id <id> --json          # Inspect a single Dev -> Live object/setting/workflow diff
-kb go-live publish --json                     # Transition site to Live and create paired __dev_ site (--allow-protected)
-kb go-live push --dry-run --json              # Preview Dev -> Live promotion without modifying Live
-kb go-live push --json                        # Promote Dev -> Live changes (--stores, --log-ids, --include-storage)
-kb go-live rollback --push-id <id> --json     # Roll back the latest or specified Dev -> Live push
+kb go-live status -e dev --json               # Inspect Dev/Live pairing, stage, bindings & pending counts (query -e dev for pending counts)
+kb go-live changes -e dev --json              # List pending Dev -> Live changes (--include-storage)
+kb go-live diff -e dev --log-id <id> --json   # Inspect a single object diff (use --target-type setting|approvalWorkflow with --setting / --workflow-id for non-objects)
+kb go-live publish --json                     # Run on the original site to transition to Live and create paired __dev_ site (--allow-protected if protected)
+kb go-live push -e dev --dry-run --json       # Preview Dev -> Live promotion using the same filters as push without modifying Live
+kb go-live push -e dev --json                 # Promote Dev -> Live changes (--stores, --log-ids, --include-storage, --storage-tables, --setting-names)
+kb go-live rollback -e dev --push-id <id> --json # Roll back the latest or specified Dev -> Live push
 
 kb label list [key] --json                    # List remote labels
 kb label pull                                 # Pull labels into root label.json (shortcut: kb pull label)

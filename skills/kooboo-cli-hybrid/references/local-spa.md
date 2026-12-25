@@ -65,4 +65,4 @@ site-root/
 - `spa:build` is idempotent and removes stale local hashed chunks.
 - `kb preflight --json` passes with `0` errors (no `/src/js/` or `/src/css/` URLs).
 - Every file under `src/js/assets/` and `src/css/assets/` carries its matching `@k-url /assets/...` header.
-- Protected environments are previewed with `--dry-run` before pushing; verify live chunk loading and dynamic imports via `read_site_diagnostics`, `list_error_logs` (or `kb log --type errors --json`), and `take_screenshot({ "url": "/", "ephemeral": true })` (returns inline without saving to the Media Library; if saving non-ephemerally, pass `savedPath` / `imageId` to `read_image`).
+- Protected environments are previewed with `--dry-run` before pushing; verify live chunk loading and dynamic imports via `read_site_diagnostics`, `list_error_logs` (or `kb log --type errors --json`), and—for **public sites** only (`isApp: false`)—`take_screenshot({ "url": "/", "ephemeral": true })` (returns inline without saving to the Media Library; if saving non-ephemerally, pass `savedPath` / `imageId` to `read_image`). On Kooboo App sites (`isApp: true`), use a local browser or Kooboo Web Admin preview instead.
