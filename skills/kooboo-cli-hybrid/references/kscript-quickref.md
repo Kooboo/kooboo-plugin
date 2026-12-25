@@ -59,6 +59,10 @@ Common query rules:
 ## Logging & Security (`k.logger`, `k.security`)
 
 - `k.logger.debug(...)`, `k.logger.information(...)`, `k.logger.warning(...)`, `k.logger.error(...)`, `k.logger.critical(...)` (each supports `(msg)` or `(category, msg)`)
-- `k.security.md5(input)`, `k.security.sha1(input)`, `k.security.sha256(input)`, `k.security.sha512(input)`, `k.security.hashGuid(input, options?)`
+- `k.security.md5(input)`, `k.security.sha1(input)`, `k.security.sha256(input)`, `k.security.sha256Bytes(bytes)`, `k.security.sha512(input)`, `k.security.hashGuid(input, options?)`
+- `k.security.aesGcmEncrypt(bytes, keyBytes)` -> base64/encoded string, `k.security.aesGcmDecrypt(cipher, keyBytes)` -> byte array (preferred; `k.security.encrypt` / `decrypt` are legacy)
+- `k.security.randomBytes(length)`, `k.security.toBase64Url(bytes)`, `k.security.fromBase64Url(str)`, `k.security.fromHex(str)`
+- `k.security.HmacSha256(input, key)`, `k.security.hmacSha256Bytes(bytes, keyBytes)`, `k.security.verifyHmacSha256(bytes, keyBytes, sigBytes)`, `k.security.rsaSha256Verify(publicKey, bytes, sigBytes)`
 - `k.security.jwt.encode(claims)` -> token string
 - `k.security.jwt.decode(token?)` -> JSON string (`'{"Code":0,"Value":{...}}'` or `'{"Code":1,"Value":"..."}'`, parse with `JSON.parse(...)`); `k.security.jwt.payload` holds the decoded payload object on verified requests
+- `k.ref`: referral/local redirect validation helper (always validate redirect targets against local paths before calling `k.response.redirect`)

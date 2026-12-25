@@ -72,14 +72,23 @@ kb prune src/js --yes                         # Preview without --yes first; req
 kb sync                                       # Continuous file watcher; never enable by default without user consent
 ```
 
-## 5. Sites, Labels & CMS Content (`kb site`, `kb label`, `kb content`)
+## 5. Sites, Go-Live, Labels & CMS Content (`kb site`, `kb go-live`, `kb label`, `kb content`)
 
 These data/account commands are explicit opt-in and are **not** included in default `kb push all`:
 
 ```bash
-kb site list --json                           # List sites in current server profile
-kb site info --json                           # Inspect active site configuration & enabled cultures
+kb site list --json                           # List sites with Env column (hides paired __dev_* sites by default)
+kb site list --all --json                     # Include hidden __dev_* peer development sites
+kb site info --json                           # Inspect active site configuration, isProduction, isApp & cultures
 kb site create <name> --json                  # Create a remote site without scaffolding a local directory
+
+kb go-live status --json                      # Inspect Dev/Live pairing, stage, bindings & pending counts
+kb go-live changes --json                     # List pending Dev -> Live changes (--include-storage)
+kb go-live diff --log-id <id> --json          # Inspect a single Dev -> Live object/setting/workflow diff
+kb go-live publish --json                     # Transition site to Live and create paired __dev_ site (--allow-protected)
+kb go-live push --dry-run --json              # Preview Dev -> Live promotion without modifying Live
+kb go-live push --json                        # Promote Dev -> Live changes (--stores, --log-ids, --include-storage)
+kb go-live rollback --push-id <id> --json     # Roll back the latest or specified Dev -> Live push
 
 kb label list [key] --json                    # List remote labels
 kb label pull                                 # Pull labels into root label.json (shortcut: kb pull label)

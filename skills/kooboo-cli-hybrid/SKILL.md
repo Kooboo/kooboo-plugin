@@ -52,10 +52,10 @@ Mixing channels on the same object causes `kb push` / `kb sync` and MCP writes t
    ```bash
    kb preflight --json
    ```
-   Fix any reported `error` (`kscript/no-async`, `kscript/no-await`, `kscript/no-promise`, `kscript/no-invented-req-services`, `kscript/no-invalid-query`, `kscript/no-invalid-cookie`, `html/no-local-asset-prefix`, `html/layout-missing-placeholder`, `html/placeholder-outside-layout`, `html/page-placeholder-mismatch`, `html/duplicate-k-attribute`, `html/server-script-browser-dom`, `html/client-script-server-api`, `css/no-tailwind-apply`, `compile/prepare-failed`, `config/no-plaintext-secrets`) and review `warning` findings (`html/form-k-attribute`, `i18n/hardcoded-redirect`, `config/gitignore-hygiene`) before pushing. Run project build/typecheck (`pnpm build` / `tsc --noEmit`) when configured.
-3. **Protected environments (`protected: true` in `kooboo.json`)**:
-   - Read-only and dry-run commands (`kb status --json`, `kb pull`, `kb read`, `kb log`, `kb log --type errors --json`, `kb check --summary-only --json`, `kb check --diff-only --json`, `kb push <target> --dry-run --json`, `kb deploy --dry-run`, `kb prune`) are safe.
-   - Never pass `--allow-protected` or run `kb sync` / `kb prune --yes` without previewing diffs first and obtaining explicit user confirmation.
+   Fix any reported `error` (`kscript/no-async`, `kscript/no-await`, `kscript/no-promise`, `kscript/no-invented-req-services`, `kscript/no-invalid-query`, `kscript/no-invalid-cookie`, `kscript/no-file-bytes`, `html/no-local-asset-prefix`, `html/layout-missing-placeholder`, `html/placeholder-outside-layout`, `html/page-placeholder-mismatch`, `html/duplicate-k-attribute`, `html/server-script-browser-dom`, `html/client-script-server-api`, `css/no-tailwind-apply`, `compile/prepare-failed`, `config/no-plaintext-secrets`) and review `warning` findings (`html/form-k-attribute`, `i18n/hardcoded-redirect`, `config/gitignore-hygiene`) before pushing. Run project build/typecheck (`pnpm build` / `tsc --noEmit`) when configured.
+3. **Protected environments & Live production sites (`protected: true` in `kooboo.json` or remote `isProduction: true`)**:
+   - Read-only and dry-run commands (`kb status --json`, `kb go-live status --json`, `kb go-live changes --json`, `kb go-live push --dry-run --json`, `kb pull`, `kb read`, `kb log`, `kb log --type errors --json`, `kb check --summary-only --json`, `kb check --diff-only --json`, `kb push <target> --dry-run --json`, `kb deploy --dry-run`, `kb prune`) are safe.
+   - Never pass `--allow-protected` or run `kb sync` / `kb prune --yes` / `kb go-live push` without previewing diffs first and obtaining explicit user confirmation. For paired Live/Dev sites, push changes to the `__dev_` site and promote with `kb go-live push`.
 4. **Push narrowly** (supports multiple paths in one command; unchanged files are skipped automatically):
    ```bash
    kb push src/api/orders.ts src/page/orders.html --dry-run --json
