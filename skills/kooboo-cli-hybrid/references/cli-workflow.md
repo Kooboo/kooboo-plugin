@@ -67,7 +67,7 @@ kb log --type errors --json           # Query server site/API/page monitoring er
 kb push src/api/v1/auth.ts src/page/login.html --dry-run --json  # Preview multiple targets without remote writes
 kb push src/api/v1/auth.ts --json                                # Narrow push (supports multiple target paths)
 kb push --git --staged --json                                    # Push Git staged changes (--unstaged / --commit <sha>)
-kb deploy --from <sha1> --to <sha2> --dry-run # Plan immutable Git artifact deployment (--apply-deletes, --resume, --overwrite-labels)
+kb deploy --from <sha1> --to <sha2> --dry-run # Plan immutable Git deployment (paired Live blocked with GO_LIVE_PAIRED_SITE_BLOCKED unless --force-live; on Go-Live sites deploy to -e dev then run kb go-live push -e dev)
 kb prune src/js --yes                         # Preview without --yes first; requires explicit scope or check report
 kb sync                                       # Continuous file watcher; never enable by default without user consent
 ```
