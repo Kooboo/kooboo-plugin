@@ -1,7 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.kooboo/kooboo-mcp",
-  "description": "Kooboo Remote MCP server for website building, CMS content, multilingual labels, and site verification.",
+  "name": "io.github.Kooboo/kooboo-mcp",
+  "title": "Kooboo",
+  "description": "Build websites, headless CMS, database APIs, e-commerce, and multilingual SEO with Kooboo.",
+  "websiteUrl": "https://www.kooboo.com",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Kooboo/kooboo-plugin/main/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1680x1680"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Kooboo/kooboo-plugin",
     "source": "github"
